@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16
+    container_name: biblioteca_db
+    restart: always
+    environment:
+      POSTGRES_USER: biblioteca
+      POSTGRES_PASSWORD: biblioteca123
+      POSTGRES_DB: biblioteca
+    volumes:
+      - ./BancoDados/tabelas.sql:/docker-entrypoint-initdb.d/tabelas.sql
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    container_name: biblioteca_app
+    restart: always
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: biblioteca
+      DB_PASSWORD: biblioteca123
+      DB_NAME: biblioteca
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+
+volumes:
+  db_data:

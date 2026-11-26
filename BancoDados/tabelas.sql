@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS livros (
+  id SERIAL PRIMARY KEY,
+  titulo TEXT NOT NULL, 
+  autor TEXT NOT NULL,
+  disponivel BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE IF NOT EXISTS usuarios (
+  id SERIAL PRIMARY KEY,
+  nome TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE 
+);
+CREATE TABLE IF NOT EXISTS emprestimos (
+  id SERIAL PRIMARY KEY,
+  livro_id INTEGER NOT NULL REFERENCES livros(id),
+  usuario_id INTEGER NOT NULL REFERENCES usuarios(id),
+  data_emprestimo TIMESTAMP NOT NULL DEFAULT NOW(),
+  data_devolucao TIMESTAMP
+);
